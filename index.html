@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Play the decisive match of an interstellar war in an original illustrated sci-fi chess game.">
+  <title>Orbital Accord</title>
+  <script type="module" crossorigin src="./assets/index-CMV51amw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DBjiVln6.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="./"><span aria-hidden="true" class="emblem"></span> ORBITAL <strong>ACCORD</strong></a>
+      <div class="mast-actions">
+        <button id="sound" aria-pressed="true" aria-label="Sound on" title="Toggle sound">Sound on</button>
+        <button id="story">The story</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span></span> The Vesper Station ceasefire</p>
+        <h1 id="title">Orbital <em>Accord</em></h1>
+        <p>Two fleets. One board. The winner decides the fate of the war.</p>
+      </section>
+      <div class="game-layout">
+        <section class="arena" aria-label="Chess arena">
+          <div class="arena-header">
+            <p id="status" role="status" aria-live="polite">Preparing the board…</p>
+            <p id="mission-tag">Standard match</p>
+          </div>
+          <div id="stage">
+            <div id="canvas"></div>
+            <div id="squares" role="group" aria-label="Chessboard squares"></div>
+            <div id="sequence" class="sequence" hidden>
+              <div class="sequence-caption"><span id="duel-kicker"></span><strong id="duel-title"></strong><small id="duel-phase"></small></div>
+              <button id="skip">Skip capture <span aria-hidden="true">↠</span></button>
+            </div>
+          </div>
+          <div class="arena-footer">
+            <div class="faction light"><i></i><span><strong>Helion Fleet</strong><small>Light · Human</small></span></div>
+            <button id="flip" title="Rotate board 180 degrees">Flip board</button>
+            <div class="faction dark"><i></i><span><strong>Veyr Dominion</strong><small>Dark · Alien</small></span></div>
+          </div>
+        </section>
+        <aside class="controls" aria-label="Match controls">
+          <div class="control-body">
+            <h2>Match controls</h2>
+            <label for="mode">Opponent</label>
+            <select id="mode"><option value="computer">Computer · play as Light</option><option value="local">Two players · same device</option></select>
+            <div class="settings">
+              <div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="cadet">Cadet</option><option value="officer" selected>Officer</option><option value="admiral">Admiral</option></select></div>
+              <div><label for="animation">Animation</label><select id="animation"><option value="full" selected>Full</option><option value="quick">Quick</option><option value="off">Off</option></select></div>
+            </div>
+            <label class="ambient-setting"><input type="checkbox" id="ambient" checked> Background motion</label>
+            <button class="primary" id="new">New match <span aria-hidden="true">↗</span></button>
+            <div class="control-divider"></div>
+            <div class="moves-heading"><h3>Move log</h3><button id="undo" disabled>Undo</button></div>
+            <div id="move-log" aria-label="Move history"><p>No moves yet.</p></div>
+          </div>
+          <details class="demo">
+            <summary>Try a capture scene</summary>
+            <div class="demo-buttons">
+              <button data-demo="drone">Drone crossfire</button>
+              <button data-demo="knight">Jump trooper strike</button>
+              <button data-demo="queen">Sovereign’s beam</button>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <footer>Orbital Accord <span>·</span> Standard chess, played aboard Vesper Station. <span>·</span> <a href="./engine/SOURCE.txt">Engine source and licenses</a></footer>
+  </div>
+  <dialog id="story-dialog">
+    <div class="dialog-header"><p class="eyebrow"><span></span> Vesper Station</p><form method="dialog"><button aria-label="Close story">✕</button></form></div>
+    <h2>The last battle</h2>
+    <p>After eleven years of war, the Helion Fleet and the Veyr Dominion can still destroy one another. Neither can afford to win that way.</p>
+    <p>At Vesper Station, they agree to settle the war over one game of chess. Each fleet sends its champions and infantry robots. The fleet that falls to checkmate surrenders. A draw sends both sides back to the table.</p>
+    <form method="dialog"><button class="primary">Return to the board</button></form>
+  </dialog>
+  <dialog id="promotion-dialog" aria-labelledby="promotion-title">
+    <h2 id="promotion-title">Promote pawn</h2>
+    <p>Choose a piece for the last rank.</p>
+    <div class="promotion-actions"><button data-promote="q">Queen</button><button data-promote="r">Rook</button><button data-promote="b">Bishop</button><button data-promote="n">Knight</button></div>
+  </dialog>
+  <dialog id="reset-dialog">
+    <h2>Leave this match?</h2>
+    <p>The current position and move log will be replaced.</p>
+    <div class="confirm-actions"><form method="dialog"><button>Keep playing</button></form><button class="primary" id="reset-confirm">Continue</button></div>
+  </dialog>
+</body>
+</html>
